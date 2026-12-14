@@ -48,3 +48,6 @@ Modular frontend, responsive event grid, live results polling, SQL vote aggregat
 ## V13
 - Content-hashed static assets, read request deduplication, timeout, submission retry recovery, navigation guards and focus styles.
 - Local font and live deployment not verified.
+
+## V14
+- Persistent access grants, daily attempt limits, owner security menu, Mini App endpoint access check. Additive migration required.

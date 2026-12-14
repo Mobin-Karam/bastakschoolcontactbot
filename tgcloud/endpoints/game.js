@@ -5,6 +5,7 @@ const fail=s=>{throw new EndpointError(s,{code:'INVALID'});};
 const str=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 export default async function(input,ctx){
  const u=ctx.initData?.user;if(!u?.id)fail('ورود از تلگرام الزامی است');const id=u.id,admin=id===OWNER,a=input?.action;
+ if(!admin&&!await db.get(sql`SELECT id FROM access_grants WHERE id=${id}`))fail("ابتدا با رمز در ربات وارد شوید");
  const player=await db.get(sql`SELECT id,name FROM game_players WHERE id=${id}`);
  if(a==='me')return {admin,player};
  if(a==='register'){if(!player)fail('ابتدا شماره خود را در ربات ثبت کنید');const name=str(input.name,100);if(!name)fail('نام را وارد کنید');await db.run(sql`UPDATE game_players SET name=${name},username=${u.username||''} WHERE id=${id}`);return {ok:true};}

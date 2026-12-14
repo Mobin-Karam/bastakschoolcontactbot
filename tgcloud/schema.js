@@ -18,3 +18,6 @@ export const gameEvents=table('game_events',{id:integer('id').primaryKey({autoIn
 export const gameEntries=table('game_entries',{key:text('key').primaryKey(),event:integer('event').notNull(),uid:integer('uid').notNull(),answers:text('answers').notNull(),score:integer('score').notNull(),created:integer('created').notNull()},t=>({rank:index('game_rank').on(t.event,t.score,t.created)}));
 
 export const messageGate=table('message_gate',{key:text('key').primaryKey(),thread:text('thread').notNull(),uid:integer('uid').notNull(),target:text('target').notNull(),actor:integer('actor').notNull(),day:text('day').notNull(),staff:integer('staff').notNull(),status:text('status').notNull()},t=>({daily:index('gate_daily').on(t.actor,t.day,t.staff),pending:index('gate_thread').on(t.thread,t.staff,t.status)}));
+
+export const accessGrants=table('access_grants',{id:integer('id').primaryKey()});
+export const accessAttempts=table('access_attempts',{key:text('key').primaryKey(),n:integer('n').notNull()});
